@@ -50,3 +50,10 @@ def test_a_button_can_be_pressed(name, travel):
     row = params.row1 if name == "buttons_top" else params.row2
     buttons = mounted[name] - model._box(0, row - 7.3, 6, 6, 0, 8)
     assert overlap(front, Pos(0, -travel, 0) * buttons) < 0.01
+
+
+@pytest.mark.parametrize("dz", [-1.0, -0.5, 0])
+def test_the_top_lugs_keep_room_behind_the_ledges(dz):
+    # The ledges are printed as bridges and sag towards the tabs. The side lugs stay snug.
+    lugs = back & model._box(0, (TOP + 70) / 2, 30, 70 - TOP, -7, 1)
+    assert overlap(front, Pos(0, -0.29, dz) * lugs) < 0.01

@@ -210,7 +210,7 @@ def back(p: Params) -> Solid:
         part += _box(x, 65.325, 5, 2.25, -4.8, -3.3)
         part += _box(x, 65.975, 5, 0.95, -3.3, -1.7)  # stops above the antenna solder joint
         part += _box(x, 66.125, 5, 0.65, -4.8, -0.5)
-        part += _box(x, 66.625, 5, 1.65, -1.35, -0.65)  # tab that rises behind a ledge
+        part += _box(x, 66.625, 5, 1.65, -1.2, -0.5)  # tab that rises behind a ledge, 0.3 off it
     for x in (-15.6, 15.6):
         part -= _box(x, 29.5, 3, 5.2, -4.8, -0.2)  # gaps for the front shell side keys
     for z in RAIL_Z:
