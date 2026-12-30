@@ -32,11 +32,18 @@ Le dépôt est public : ce qui est poussé est publié, brouillon compris, et un
 - `QUANTITIES`, `PRINT_ROTATION` (orientation d'impression), `ALLOWED_OVERLAPS` (pincements voulus, en mm³).
 - `PLATES` (facultatif) : plateaux du projet Bambu, le plateau N sur le filament N.
 
+## README d'un modèle
+
+- Seulement ce qui sert à imprimer, monter et utiliser : pas de tableau d'état, pas de tableau des pièces, pas de commandes du dépôt ni de section sur le code.
+- Chaque consigne dit un geste concret ; pas de formule comme « au contact seulement » ou « sans exception ».
+
 ## Règles
 
 - STEP, STL et 3MF ne sont jamais commités.
 - Photos : ni numéro de série, ni dos de carte, ni marquage gravé, aucune métadonnée.
 - Aucun secret dans le dépôt.
+- Images : PNG, JPEG ou WebP, 800 px de côté et 200 ko au plus, pas de SVG (`check_photos.py` le refuse). Les images de montage sortent de `render_steps.py`, jamais à la main.
+- Toute image ajoutée ou régénérée se regarde avant le commit : la pièce ajoutée se distingue et l'image tient dans un écran sans défiler.
 - Pile bouton : compartiment fermé par vis, avertissement d'ingestion dans le README du modèle.
 - Ne jamais écrire qu'une cote est validée sans impression ni mesure.
 - PR en brouillon, fusion en squash, aucun push direct sur `main`.

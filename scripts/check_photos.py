@@ -1,4 +1,4 @@
-"""Refuse photos that carry metadata (GPS, camera, XMP) or that cannot be inspected."""
+"""Refuse images that carry metadata (GPS, camera, XMP), cannot be inspected or are too big for a README."""
 
 import sys
 from pathlib import Path
@@ -7,8 +7,10 @@ import modellib
 from PIL import Image
 
 FORMATS = {".jpg", ".jpeg", ".png", ".webp"}
-OTHER_IMAGES = {".heic", ".heif", ".gif", ".tif", ".tiff", ".bmp", ".avif", ".dng"}
+OTHER_IMAGES = {".heic", ".heif", ".gif", ".tif", ".tiff", ".bmp", ".avif", ".dng", ".svg"}
 SKIPPED = {".git", ".venv", "dist", ".superpowers"}
+MAX_SIDE = 800  # pixels
+MAX_BYTES = 200_000
 METADATA_KEYS = {"exif", "xmp", "XML:com.adobe.xmp", "photoshop", "comment"}
 
 
@@ -29,6 +31,9 @@ def errors(root: Path) -> list[str]:
             tags = (METADATA_KEYS & set(image.info)) | ({"exif"} if len(image.getexif()) else set())
             if image.format == "PNG" and image.text:
                 tags.add("text")
+            side = max(image.size)
+        if side > MAX_SIDE or path.stat().st_size > MAX_BYTES:
+            found.append(f"{name}: too big, at most {MAX_SIDE} px and {MAX_BYTES // 1000} kB")
         if tags:
             found.append(f"{name}: metadata {', '.join(sorted(tags))}")
     return found

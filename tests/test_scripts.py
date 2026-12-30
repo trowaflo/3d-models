@@ -72,6 +72,17 @@ def test_metadata_is_refused_anywhere_in_the_repository(tmp_path, where):
     assert check_photos.errors(tmp_path)
 
 
+@pytest.mark.parametrize("name", ["wide.png", "drawing.svg"])
+def test_an_image_unfit_for_a_readme_is_refused(tmp_path, name):
+    path = tmp_path / "models" / "x" / "montage" / name
+    path.parent.mkdir(parents=True)
+    if path.suffix == ".svg":
+        path.write_text('<svg width="200mm" height="400mm"/>')
+    else:
+        Image.new("RGB", (check_photos.MAX_SIDE + 1, 10)).save(path)
+    assert check_photos.errors(tmp_path)
+
+
 def test_images_of_the_environment_are_ignored(tmp_path):
     (tmp_path / ".venv").mkdir()
     (tmp_path / ".venv" / "a.gif").write_bytes(b"x")
