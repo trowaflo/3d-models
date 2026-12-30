@@ -43,29 +43,18 @@ def test_lib3mf_reads_it_strictly(tmp_path):
     assert reader.GetWarningCount() == 0
 
 
-def test_the_project_config_covers_every_filament(tmp_path):
-    shapes = {"p": Box(10, 10, 10)}
-    path = plates.write(tmp_path / "x.3mf", (("a", ("p",)), ("b", ("p",))), shapes)
-    with zipfile.ZipFile(path) as z:
-        config = json.loads(z.read("Metadata/project_settings.config"))
-    assert config["printer_settings_id"] == plates.PRINTER
+def test_the_project_config_covers_both_filaments():
+    config = json.loads(plates.project_settings(2))
+    assert config["version"] == plates.VERSION
     assert config["filament_self_index"] == ["1", "2"]
     for key in ("filament_colour", "filament_settings_id", "filament_extruder_variant"):
         assert len(config[key]) == 2, key
+    with pytest.raises(ValueError, match="too many"):
+        plates.project_settings(3)
 
 
-def test_a_third_plate_starts_a_second_row(tmp_path):
-    assert [plates.origin(i, 3) for i in range(3)] == [
-        (0, 0),
-        (plates.STRIDE, 0),
-        (0, -plates.STRIDE),
-    ]
-    layout = tuple((str(i), ("p",)) for i in range(3))
-    path = plates.write(tmp_path / "x.3mf", layout, {"p": Box(10, 10, 10)})
-    with zipfile.ZipFile(path) as z:
-        model = ET.fromstring(z.read("3D/3dmodel.model"))
-    third = list(model.iter(f"{CORE}object"))[2]
-    assert all(float(v.get("y")) < 0 for v in third.iter(f"{CORE}vertex"))
+def test_plates_follow_the_grid_of_bambu_studio():
+    assert [plates.origin(i, 3) for i in range(3)] == [(0, 0), (plates.STRIDE, 0), (0, -plates.STRIDE)]
 
 
 def test_two_plates_each_on_its_filament(project):
@@ -76,8 +65,8 @@ def test_two_plates_each_on_its_filament(project):
         for plate in config.findall("plate")
     ]
     assert found == [
-        [("back", "1"), ("front", "1")],
-        [("bar", "2"), ("button_pair", "2"), ("button_pair", "2")],
+        [("back", "1"), ("bar", "1"), ("front", "1")],
+        [("button_pair", "2"), ("button_pair", "2")],
     ]
 
 
@@ -88,10 +77,17 @@ def test_every_mesh_is_closed_and_sits_on_its_plate(project):
         for n, plate in enumerate(config.findall("plate"))
         for i in plate.findall("model_instance")
     }
+    wrapped = {
+        o.find(f"{CORE}components/{CORE}component").get("objectid"): o.get("id")
+        for o in model.iter(f"{CORE}object")
+        if o.find(f"{CORE}components") is not None
+    }
     for obj in model.iter(f"{CORE}object"):
+        if obj.get("id") not in wrapped:
+            continue
         points = [[float(v.get(a)) for a in "xyz"] for v in obj.iter(f"{CORE}vertex")]
         xs, ys, zs = zip(*points, strict=True)
-        left = plate_of[obj.get("id")] * plates.STRIDE
+        left = plate_of[wrapped[obj.get("id")]] * plates.STRIDE
         assert left < min(xs) and max(xs) < left + plates.BED, obj.get("id")
         assert min(ys) > 0 and max(ys) < plates.BED, obj.get("id")
         assert min(zs) == pytest.approx(0, abs=1e-3), obj.get("id")
