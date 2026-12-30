@@ -120,9 +120,7 @@ def _shell(y0: float, y1: float, chamfered_y: float, size: float = 1.2) -> Solid
     at_front = chamfered_y == y1
     start = y1 - size if at_front else y0 + size
     body = _prism(_outline(y0 if at_front else start), y1 - y0 - size)
-    lip = Solid.make_loft(
-        [_outline(start).outer_wire(), _inset(chamfered_y, size).outer_wire()], True
-    )
+    lip = Solid.make_loft([_outline(start).outer_wire(), _inset(chamfered_y, size).outer_wire()], True)
     return _one(body + lip)
 
 
@@ -251,7 +249,9 @@ def button_pair(p: Params) -> Solid:
     for side in (-1, 1):
         part += _span(*sorted((side * 1.8, side * p.bx)), back_y, link_y, -outer, -inner)
         # quarter ring around the button centre
-        ring = _cyl(side * p.bx, 0, 2 * outer, back_y, link_y) - _cyl(side * p.bx, 0, 2 * inner, back_y, link_y)
+        ring = _cyl(side * p.bx, 0, 2 * outer, back_y, link_y) - _cyl(
+            side * p.bx, 0, 2 * inner, back_y, link_y
+        )
         part += ring & _span(*sorted((side * p.bx, side * (p.bx + outer))), back_y, link_y, -outer, 0)
         part += _box(side * (p.bx + 6), 0, 1.6, p.link_w, back_y, link_y)
 
@@ -279,7 +279,9 @@ def pcb(p: Params) -> Shape:
         for z in (57.4, 42.6):
             part += _box(x, z, 4.6, 4.6, -0.5, 2.1)
     part += _box(0, 17, 19, 14, -3.0, -1.5)
-    return part + Solid.make_cylinder(1.4, 16.4, Plane(origin=(-8.2, -1, 64.2),x_dir=(0, 1, 0), z_dir=(1, 0, 0)))
+    return part + Solid.make_cylinder(
+        1.4, 16.4, Plane(origin=(-8.2, -1, 64.2), x_dir=(0, 1, 0), z_dir=(1, 0, 0))
+    )
 
 
 def screw(p: Params, x: float = 9) -> Solid:

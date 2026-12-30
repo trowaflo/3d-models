@@ -6,9 +6,8 @@ Usage: compare_reference.py REFERENCE.step [--set name=value ...]
 import argparse
 import sys
 
-from build123d import Axis, Solid, import_step
-
 import modellib
+from build123d import Axis, Solid, import_step
 
 BBOX_TOL = 0.01  # mm
 VOLUME_TOL = 0.001  # relative
@@ -45,8 +44,10 @@ def main() -> int:
         diff = solid.volume + ref.volume - 2 * volume(solid & ref)
         ok = bbox <= BBOX_TOL and dvol <= VOLUME_TOL and diff <= DIFF_TOL
         failed |= not ok
-        print(f"{'OK ' if ok else 'ECART'} {name:12} bbox {bbox:.4f} mm  volume {100 * dvol:.4f} %  "
-              f"diff {diff:.3f} mm3  ({solid.volume:.1f} / {ref.volume:.1f})")
+        print(
+            f"{'OK ' if ok else 'ECART'} {name:12} bbox {bbox:.4f} mm  volume {100 * dvol:.4f} %  "
+            f"diff {diff:.3f} mm3  ({solid.volume:.1f} / {ref.volume:.1f})"
+        )
     return int(failed)
 
 

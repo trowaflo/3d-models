@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  pull_request:
+    # Agent PRs arrive as drafts: no CI before ready_for_review.
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+
+permissions: read-all
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    uses: trowaflo/github-actions/.github/workflows/lint.yml@ed80cc470aefabeeff938f1fe7336aa4ea96f1a6 # v5.2.0
+    permissions:
+      contents: read
+      security-events: write
+    with:
+      enable_yamllint: true
+      enable_markdown_lint: true
+      enable_json_lint: true
+
+  security:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    uses: trowaflo/github-actions/.github/workflows/security.yml@9c55705cbbca2481656de92c10402a7d27ef61ab # v5.0.0
+    permissions:
+      contents: read
+      pull-requests: write
+      security-events: write
+    with:
+      enable_gitleaks: true
+      enable_kics: true
+      enable_trivy: true
+      enable_harden_runner: true
+
+  models:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv sync --locked
+      - run: uv run ruff check
+      - run: uv run ruff format --check
+      - run: uv run pytest
+      - run: uv run python scripts/check_models.py
+      - run: uv run python scripts/check_photos.py
+      - run: uv run python scripts/gallery.py --check
