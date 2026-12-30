@@ -1,0 +1,11 @@
+---
+extends: default
+
+rules:
+  # Actions pinned by SHA are longer than 80 characters.
+  line-length: {max: 120}
+  # `on:` is a GitHub Actions key, not a boolean.
+  truthy: {check-keys: false}
+  # One space before `# vX.Y.Z`, as Renovate writes it.
+  comments: {min-spaces-from-content: 1}
+  document-start: disable

@@ -1,0 +1,24 @@
+[project]
+name = "3d-models"
+version = "0.1.0"
+description = "3D printing models defined as code"
+license = "AGPL-3.0-or-later"
+requires-python = ">=3.13,<3.14"
+dependencies = ["build123d==0.15.0"]
+
+[dependency-groups]
+dev = ["pillow==13.0.0", "pytest==9.2.0", "ruff==0.17.8"]
+
+[tool.uv]
+package = false
+python-preference = "only-system"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["scripts"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]

@@ -1,0 +1,31 @@
+# Proposed format: the Factory Hermes specification does not define one yet. Read on `main`.
+image: null # to be set to registry/name@sha256:... once .factory/Dockerfile is built and hosted
+commands:
+  setup: uv sync --locked --offline
+  lint: uv run --offline ruff check && uv run --offline ruff format --check
+  test: uv run --offline pytest
+  check: >-
+    uv run --offline python scripts/check_models.py &&
+    uv run --offline python scripts/check_photos.py &&
+    uv run --offline python scripts/gallery.py --check
+  build: uv run --offline python scripts/build.py --out dist
+test_paths: [tests/]
+sensitive_paths:
+  - .factory/
+  - .github/
+  - .claude/
+  - scripts/check_*.py
+  - LICENSE
+  - models/LICENSE
+  - uv.lock
+review_triggers:
+  - paths: ["models/**/model.py"]
+    reviewer: relecteur-impression
+  - paths: ["models/**/photos/**"]
+    reviewer: relecteur-impression
+review_grid:
+  clearances_mm: {sliding: ">= 0.15", screw_clearance_hole_m3: ">= 3.2"}
+  thickness_mm: {min_wall: 0.8, min_under_screw_head: 1.2}
+  orientation: loaded features run along the layers, never across them
+  supports: none unless the model README says so
+  child_reachable: [battery compartment closed by screws, no small detachable part, ingestion warning]
