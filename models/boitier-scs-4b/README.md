@@ -2,9 +2,6 @@
 
 Boîtier de remplacement pour la télécommande de portail SCS Sentinel 4 boutons. La carte, la pile bouton et la dragonne d'origine sont réutilisées.
 
-> [!WARNING]
-> Pile bouton : toujours refermer avec les 2 vis. Pile avalée : appeler le 15. Solidité non testée ni vérifiée par une personne qualifiée.
-
 ## État
 
 | Élément | État |
@@ -32,13 +29,43 @@ PETG, Bambu A1, environ 15 g. Les fichiers des Releases sont déjà orientés po
 
 ## Montage
 
-1. Poser la façade, intérieur vers soi, et vérifier que les 4 trous sont nets.
-2. Pousser chaque paire de boutons sur sa croix, au-delà des crans. Chaque touche doit coulisser librement.
-3. Glisser la barre dans la boucle intérieure de la dragonne, passer l'autre boucle par la fente, puis poser la barre dans ses deux logements. Tirer fort pour vérifier.
-4. Mettre la pile dans son support en respectant la polarité, puis poser la carte sur les plots sans forcer.
-5. Vérifier que les 4 boutons cliquent et remontent.
-6. Poser le couvercle 1 mm plus bas que la façade, l'enfoncer, puis le pousser vers le haut jusqu'à l'affleurement.
-7. Visser les 2 vis. La première fois, chaque vis taille son filet : visser bien droit, au contact seulement.
+En rouge, les pièces ajoutées à chaque étape. Les images sortent de `uv run python scripts/render_steps.py`.
+
+### Étape 1
+
+Poser la façade, intérieur vers soi, et vérifier que les 4 trous sont nets.
+
+![Étape 1](montage/etape-1.svg)
+
+### Étape 2
+
+Pousser chaque paire de boutons sur sa croix, au-delà des crans. Chaque touche doit coulisser librement.
+
+![Étape 2](montage/etape-2.svg)
+
+### Étape 3
+
+Glisser la barre dans la boucle intérieure de la dragonne, passer l'autre boucle par la fente, puis poser la barre dans ses deux logements. Tirer fort pour vérifier.
+
+![Étape 3](montage/etape-3.svg)
+
+### Étape 4
+
+Mettre la pile dans son support en respectant la polarité, puis poser la carte sur les plots sans forcer. Vérifier que les 4 boutons cliquent et remontent.
+
+![Étape 4](montage/etape-4.svg)
+
+### Étape 5
+
+Poser le couvercle 1 mm plus bas que la façade, l'enfoncer, puis le pousser vers le haut jusqu'à l'affleurement.
+
+![Étape 5](montage/etape-5.svg)
+
+### Étape 6
+
+Visser les 2 vis. La première fois, chaque vis taille son filet : visser bien droit, au contact seulement.
+
+![Étape 6](montage/etape-6.svg)
 
 ## Ouvrir et changer la pile
 

@@ -313,6 +313,18 @@ PRINT_ROTATION = {"front": Rot(X=-90), "back": Rot(X=90), "bar": Rot(X=-90), "bu
 ALLOWED_OVERLAPS = {("front", "buttons_top"): 0.5, ("front", "buttons_low"): 0.5}
 
 
+# Assembly instructions: the parts each step adds, in order (see `scripts/render_steps.py`).
+ASSEMBLY_STEPS = (
+    ("front",),
+    ("buttons_top", "buttons_low"),
+    ("bar",),
+    ("pcb",),
+    ("back",),
+    ("screw_right", "screw_left"),
+)
+INSERTION = (0, -30, 0)  # parts come in from the back
+
+
 def assembly(p: Params) -> dict[str, Shape]:
     """Every part and control volume, mounted."""
     printed = parts(p)
