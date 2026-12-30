@@ -53,6 +53,19 @@ def test_the_project_config_covers_both_filaments():
         plates.project_settings(3)
 
 
+def test_the_process_overrides_are_declared():
+    config = json.loads(plates.project_settings(2))
+    assert config["sparse_infill_pattern"] == "gyroid"
+    assert config["reduce_crossing_wall"] == "1"
+    assert config["max_travel_detour_distance"] == "100%"
+    # Bambu Studio drops an override that is not listed here
+    assert config["different_settings_to_system"][0].split(";") == [
+        "max_travel_detour_distance",
+        "reduce_crossing_wall",
+        "sparse_infill_pattern",
+    ]
+
+
 def test_plates_follow_the_grid_of_bambu_studio():
     assert [plates.origin(i, 3) for i in range(3)] == [(0, 0), (plates.STRIDE, 0), (0, -plates.STRIDE)]
 
