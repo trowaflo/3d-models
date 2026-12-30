@@ -35,37 +35,37 @@ En rouge, les pièces ajoutées à chaque étape. Les images sortent de `uv run 
 
 Poser la façade, intérieur vers soi, et vérifier que les 4 trous sont nets.
 
-![Étape 1](montage/etape-1.svg)
+![Étape 1](montage/etape-1.png)
 
 ### Étape 2
 
 Pousser chaque paire de boutons sur sa croix, au-delà des crans. Chaque touche doit coulisser librement.
 
-![Étape 2](montage/etape-2.svg)
+![Étape 2](montage/etape-2.png)
 
 ### Étape 3
 
 Glisser la barre dans la boucle intérieure de la dragonne, passer l'autre boucle par la fente, puis poser la barre dans ses deux logements. Tirer fort pour vérifier.
 
-![Étape 3](montage/etape-3.svg)
+![Étape 3](montage/etape-3.png)
 
 ### Étape 4
 
 Mettre la pile dans son support en respectant la polarité, puis poser la carte sur les plots sans forcer. Vérifier que les 4 boutons cliquent et remontent.
 
-![Étape 4](montage/etape-4.svg)
+![Étape 4](montage/etape-4.png)
 
 ### Étape 5
 
 Poser le couvercle 1 mm plus bas que la façade, l'enfoncer, puis le pousser vers le haut jusqu'à l'affleurement.
 
-![Étape 5](montage/etape-5.svg)
+![Étape 5](montage/etape-5.png)
 
 ### Étape 6
 
 Visser les 2 vis. La première fois, chaque vis taille son filet : visser bien droit, au contact seulement.
 
-![Étape 6](montage/etape-6.svg)
+![Étape 6](montage/etape-6.png)
 
 ## Ouvrir et changer la pile
 

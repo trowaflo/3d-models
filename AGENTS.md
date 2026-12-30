@@ -26,6 +26,8 @@ uv run python scripts/build.py --out dist
 - STEP, STL et 3MF ne sont jamais commités.
 - Photos : ni numéro de série, ni dos de carte, ni marquage gravé, aucune métadonnée.
 - Aucun secret dans le dépôt.
+- Images : PNG, JPEG ou WebP, 800 px de côté et 200 ko au plus, pas de SVG (`check_photos.py` le refuse). Les images de montage sortent de `render_steps.py`, jamais à la main.
+- Toute image ajoutée ou régénérée se regarde avant le commit : la pièce ajoutée se distingue et l'image tient dans un écran sans défiler.
 - Pile bouton : compartiment fermé par vis, avertissement d'ingestion dans le README du modèle.
 - Ne jamais écrire qu'une cote est validée sans impression ni mesure.
 - PR en brouillon, fusion en squash, aucun push direct sur `main`.
