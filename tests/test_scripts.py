@@ -54,6 +54,13 @@ def test_a_part_in_two_solids_is_reported():
     assert check_models.solid_errors("m", {"p": two})
 
 
+def test_build_removes_the_per_part_step_of_an_earlier_build(tmp_path):
+    stale = tmp_path / "boitier-scs-4b-front.step"
+    stale.write_text("old")
+    build.run(tmp_path)
+    assert not stale.exists()
+
+
 def test_build_writes_a_3mf_per_part_and_one_step_of_the_mounted_model(tmp_path):
     written = build.run(tmp_path)
     names = {p.name for p in written}

@@ -34,6 +34,8 @@ def run(out: Path) -> list[Path]:
             placed = placed_parts[name] = on_bed(shape, model.PRINT_ROTATION[name])
             mesh = Mesher()
             mesh.add_shape(placed)
+            # A STEP per part left by an older build would pass for a current export.
+            (out / f"{folder.name}-{name}.step").unlink(missing_ok=True)
             threemf = out / f"{folder.name}-{name}.3mf"
             mesh.write(threemf)
             written.append(threemf)
