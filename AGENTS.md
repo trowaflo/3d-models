@@ -10,9 +10,19 @@ uv run ruff check && uv run ruff format --check
 uv run pytest
 uv run python scripts/check_models.py
 uv run python scripts/check_photos.py
+uv run python scripts/check_confidential.py --commits origin/main..HEAD
 uv run python scripts/gallery.py --check
 uv run python scripts/build.py --out dist
 ```
+
+## Confidentialité
+
+Le dépôt est public : ce qui est poussé est publié, brouillon compris, et un squash ne l'efface pas.
+
+- Lancer `check_confidential.py` avant chaque push, pas seulement attendre la CI.
+- Toute revue de PR appelle `relecteur-confidentialite` ; un constat bloquant interdit la fusion et se commente sur la PR sans recopier la valeur.
+- Une fuite poussée ne se répare pas par un commit : la signaler au propriétaire du dépôt, qui change le secret ou demande la purge à GitHub.
+- Ne jamais écrire dans le dépôt la liste des termes à refuser : elle vit dans le secret Actions `CONFIDENTIAL_TERMS`.
 
 ## Contrat d'un `model.py`
 
