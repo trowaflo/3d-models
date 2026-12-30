@@ -4,6 +4,7 @@ import argparse
 from pathlib import Path
 
 import modellib
+import plates
 from build123d import Mesher, Pos, export_step
 
 
@@ -17,8 +18,9 @@ def run(out: Path) -> list[Path]:
     written = []
     for folder in modellib.model_dirs():
         model = modellib.load(folder)
+        placed_parts = {}
         for name, shape in model.parts(model.Params()).items():
-            placed = on_bed(shape, model.PRINT_ROTATION[name])
+            placed = placed_parts[name] = on_bed(shape, model.PRINT_ROTATION[name])
             step = out / f"{folder.name}-{name}.step"
             export_step(placed, step)
             mesh = Mesher()
@@ -26,6 +28,10 @@ def run(out: Path) -> list[Path]:
             threemf = step.with_suffix(".3mf")
             mesh.write(threemf)
             written += [step, threemf]
+        if hasattr(model, "PLATES"):
+            plates.check_quantities(model.PLATES, model.QUANTITIES)
+            project = out / f"{folder.name}-plateaux.3mf"
+            written.append(plates.write(project, model.PLATES, placed_parts))
     return written
 
 

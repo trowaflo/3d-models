@@ -16,6 +16,8 @@ Boîtier de remplacement pour la télécommande de portail SCS Sentinel 4 bouton
 
 PETG, Bambu A1, environ 15 g. Les fichiers des Releases sont déjà orientés pour le plateau.
 
+`boitier-scs-4b-plateaux.3mf` contient tout le boîtier : l'ouvrir dans Bambu Studio, vérifier les filaments 1 (boîtier et barre) et 2 (boutons), régler, puis enregistrer le projet. Ce projet enregistré est le fichier à téléverser sur MakerWorld.
+
 | Pièce | Quantité | Posée sur |
 | --- | --- | --- |
 | `front` | 1 | la façade |
