@@ -207,7 +207,8 @@ def back(p: Params) -> Solid:
         part += _box(x, 33, 0.9, 56, -4.8, -0.3)  # tongue
     for x in (-11.1, 11.1):
         # 0.3 under the front ledge (66.75) and 0.3 over the board (64.5) when the lid is 1 mm low
-        part += _box(x, 65.325, 5, 2.25, -4.8, -1.7)
+        part += _box(x, 65.325, 5, 2.25, -4.8, -3.3)
+        part += _box(x, 65.975, 5, 0.95, -3.3, -1.7)  # stops above the antenna solder joint
         part += _box(x, 66.125, 5, 0.65, -4.8, -0.5)
         part += _box(x, 66.625, 5, 1.65, -1.35, -0.65)  # tab that rises behind a ledge
     for x in (-15.6, 15.6):
@@ -290,6 +291,8 @@ def pcb(p: Params) -> Shape:
         for z in (57.4, 42.6):
             part += _box(x, z, 4.6, 4.6, -0.5, 2.1)
     part += _box(0, 17, 19, 14, -3.0, -1.5)
+    for x in (-10.4, 10.4):  # antenna solder joints behind the board, estimated from photos
+        part += _cyl(x, 63, 2.4, -3.0, -1.5)
     coil = Solid.make_cylinder(1.4, 16.4, Plane(origin=(-8.2, -1, 64.2), x_dir=(0, 1, 0), z_dir=(1, 0, 0)))
     # Drawn with the board at y = -0.5, then moved with it.
     return (part + coil).translate((0, p.board_y + 0.5, 0))
