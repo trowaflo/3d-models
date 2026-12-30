@@ -32,6 +32,11 @@ Le dépôt est public : ce qui est poussé est publié, brouillon compris, et un
 - `QUANTITIES`, `PRINT_ROTATION` (orientation d'impression), `ALLOWED_OVERLAPS` (pincements voulus, en mm³).
 - `PLATES` (facultatif) : plateaux du projet Bambu, le plateau N sur le filament N.
 
+## README d'un modèle
+
+- Seulement ce qui sert à imprimer, monter et utiliser : pas de tableau d'état, pas de tableau des pièces, pas de commandes du dépôt ni de section sur le code.
+- Chaque consigne dit un geste concret ; pas de formule comme « au contact seulement » ou « sans exception ».
+
 ## Règles
 
 - STEP, STL et 3MF ne sont jamais commités.

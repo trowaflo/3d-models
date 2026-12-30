@@ -2,36 +2,17 @@
 
 Boîtier de remplacement pour la télécommande de portail SCS Sentinel 4 boutons. La carte, la pile bouton et la dragonne d'origine sont réutilisées.
 
-## État
-
-| Élément | État |
-| --- | --- |
-| Version précédente | imprimée, « presque parfaite » |
-| Jeu des pattes du haut à 0,3 mm (couvercle) | **pas imprimé ni validé** |
-| Rondelle 0,5 mm et lèvres abaissées de 0,3 mm (façade) | **pas imprimé ni validé** |
-| Retenue du couvercle | non vérifiée sur la pièce : s'il a du jeu, revenir à 0,2 mm |
-| Emboîtement et solidité | jamais calculés ni testés |
-
 ## Impression
 
 PETG, Bambu A1, environ 15 g. Les fichiers des Releases sont déjà orientés pour le plateau.
 
 `boitier-scs-4b-plateaux.3mf` contient tout le boîtier : l'ouvrir dans Bambu Studio, vérifier les filaments 1 (boîtier et barre) et 2 (boutons), régler, puis enregistrer le projet. Ce projet enregistré est le fichier à téléverser sur MakerWorld.
 
-| Pièce | Quantité | Posée sur |
-| --- | --- | --- |
-| `front` | 1 | la façade |
-| `back` | 1 | le dos |
-| `bar` | 1 | à plat |
-| `button_pair` | 2 | le dos des boutons |
-
 ## Quincaillerie
 
 2 vis M3 × 8 à métaux, tête de 6 mm de large et 3 mm de haut au plus. Pas de vis autotaraudeuses. Pile identique à l'ancienne.
 
 ## Montage
-
-En rouge, les pièces ajoutées à chaque étape. Les images sortent de `uv run python scripts/render_steps.py`.
 
 ### Étape 1
 
@@ -65,17 +46,15 @@ Poser le couvercle 1 mm plus bas que la façade, l'enfoncer, puis le pousser ver
 
 ### Étape 6
 
-Visser les 2 vis. La première fois, chaque vis taille son filet : visser bien droit, au contact seulement.
+Visser les 2 vis. La première fois, chaque vis taille son filet : visser bien droit et s'arrêter dès que la tête touche.
 
 ![Étape 6](montage/etape-6.png)
 
 ## Ouvrir et changer la pile
 
-Retirer les 2 vis, faire glisser le couvercle vers le bas avec une pièce ou un tournevis plat dans la fente, puis le soulever. Ne pas le tirer droit : les ergots qui le retiennent casseraient. Refermer avec les 2 vis, sans exception.
+Retirer les 2 vis, faire glisser le couvercle vers le bas, puis le soulever. Ne pas le tirer droit : les ergots qui le retiennent casseraient. Refermer avec les 2 vis.
 
-## Modifier les cotes
-
-Les cotes sont les champs de `Params` dans `model.py`. Une valeur hors plage est refusée.
+**Pile bouton : danger en cas d'ingestion.** La tenir hors de portée des enfants et ne jamais utiliser le boîtier sans ses 2 vis.
 
 ## Licence
 
