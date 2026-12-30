@@ -306,6 +306,9 @@ def parts(p: Params) -> dict[str, Solid]:
 
 QUANTITIES = {"front": 1, "back": 1, "bar": 1, "button_pair": 2}
 
+# One plate per filament: the case on filament 1, the buttons and the strap bar on filament 2.
+PLATES = (("Boitier", ("front", "back")), ("Boutons et barre", ("button_pair", "button_pair", "bar")))
+
 # Rotation that puts each part on the print bed, chosen for strength between layers.
 PRINT_ROTATION = {"front": Rot(X=-90), "back": Rot(X=90), "bar": Rot(X=-90), "button_pair": Rot(X=90)}
 

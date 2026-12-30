@@ -20,6 +20,7 @@ uv run python scripts/build.py --out dist
 - `parts(p)` : pièces imprimées, un solide valide chacune.
 - `assembly(p)` : pièces montées et volumes de contrôle, pour les interférences.
 - `QUANTITIES`, `PRINT_ROTATION` (orientation d'impression), `ALLOWED_OVERLAPS` (pincements voulus, en mm³).
+- `PLATES` (facultatif) : plateaux du projet Bambu, le plateau N sur le filament N.
 
 ## Règles
 

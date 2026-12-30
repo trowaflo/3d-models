@@ -11,4 +11,4 @@ L'utilisateur publie lui-même. Ne jamais envoyer, se connecter ni remplir de fo
 2. `uv run python scripts/build.py --out dist` puis `uv run python scripts/check_models.py`.
 3. Photos : relire chacune à l'œil (numéro de série, dos de carte, marquage gravé) et lancer `uv run python scripts/check_photos.py`.
 4. Écrire dans `dist/makerworld-<nom>.md` : titre, description, réglages d'impression, quincaillerie, montage, avertissements de sécurité repris mot pour mot, licence CC BY-SA 4.0.
-5. Lister les fichiers à téléverser.
+5. Lister les fichiers à téléverser. Le profil d'impression est le projet enregistré par Bambu Studio à partir de `<nom>-plateaux.3mf`, jamais ce fichier tel quel.
