@@ -1,4 +1,5 @@
 import collections
+import json
 import re
 import xml.etree.ElementTree as ET
 import zipfile
@@ -8,6 +9,7 @@ import modellib
 import plates
 import pytest
 from build123d import Box
+from lib3mf import get_wrapper
 
 CORE = "{http://schemas.microsoft.com/3dmanufacturing/core/2015/02}"
 
@@ -27,10 +29,43 @@ def meta(node):
     return {m.get("key"): m.get("value") for m in node.findall("metadata")}
 
 
-def test_bambu_studio_reads_it_as_a_project(project):
+def test_it_declares_itself_a_bambu_studio_project(project):
     model, _ = project
     names = {m.get("name"): m.text for m in model.findall(f"{CORE}metadata")}
     assert re.match(r"BambuStudio-", names["Application"])
+
+
+def test_lib3mf_reads_it_strictly(tmp_path):
+    path = plates.write(tmp_path / "x.3mf", (("a", ("p",)),), {"p": Box(10, 10, 10)})
+    reader = get_wrapper().CreateModel().QueryReader("3mf")
+    reader.SetStrictModeActive(True)
+    reader.ReadFromFile(str(path))
+    assert reader.GetWarningCount() == 0
+
+
+def test_the_project_config_covers_every_filament(tmp_path):
+    shapes = {"p": Box(10, 10, 10)}
+    path = plates.write(tmp_path / "x.3mf", (("a", ("p",)), ("b", ("p",))), shapes)
+    with zipfile.ZipFile(path) as z:
+        config = json.loads(z.read("Metadata/project_settings.config"))
+    assert config["printer_settings_id"] == plates.PRINTER
+    assert config["filament_self_index"] == ["1", "2"]
+    for key in ("filament_colour", "filament_settings_id", "filament_extruder_variant"):
+        assert len(config[key]) == 2, key
+
+
+def test_a_third_plate_starts_a_second_row(tmp_path):
+    assert [plates.origin(i, 3) for i in range(3)] == [
+        (0, 0),
+        (plates.STRIDE, 0),
+        (0, -plates.STRIDE),
+    ]
+    layout = tuple((str(i), ("p",)) for i in range(3))
+    path = plates.write(tmp_path / "x.3mf", layout, {"p": Box(10, 10, 10)})
+    with zipfile.ZipFile(path) as z:
+        model = ET.fromstring(z.read("3D/3dmodel.model"))
+    third = list(model.iter(f"{CORE}object"))[2]
+    assert all(float(v.get("y")) < 0 for v in third.iter(f"{CORE}vertex"))
 
 
 def test_two_plates_each_on_its_filament(project):

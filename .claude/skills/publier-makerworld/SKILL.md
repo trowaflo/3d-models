@@ -12,3 +12,4 @@ L'utilisateur publie lui-même. Ne jamais envoyer, se connecter ni remplir de fo
 3. Photos : relire chacune à l'œil (numéro de série, dos de carte, marquage gravé) et lancer `uv run python scripts/check_photos.py`.
 4. Écrire dans `dist/makerworld-<nom>.md` : titre, description, réglages d'impression, quincaillerie, montage, avertissements de sécurité repris mot pour mot, licence CC BY-SA 4.0.
 5. Lister les fichiers à téléverser. Le profil d'impression est le projet enregistré par Bambu Studio à partir de `<nom>-plateaux.3mf`, jamais ce fichier tel quel.
+6. Recette d'ouverture, à faire dans Bambu Studio avant de publier : le fichier s'ouvre comme projet, sans avertissement « geometry data only » ; 2 plateaux, 5 pièces ; plateau 1 (façade, couvercle) sur le filament 1, plateau 2 (barre, 2 paires) sur le filament 2 ; imprimante A1 ; enregistrer puis rouvrir.

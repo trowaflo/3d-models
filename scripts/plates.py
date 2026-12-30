@@ -1,10 +1,12 @@
 """Write one 3MF holding every plate of a model, that Bambu Studio opens as a project.
 
-It carries the layout and the filament slot of each plate (plate 1 on filament 1, and so on), no print
-settings: those are chosen and saved in Bambu Studio.
+It carries the layout, the filament slot of each plate (plate 1 on filament 1, and so on) and the names
+of the printer and filament presets. Print settings stay those of the presets until the project is saved.
 """
 
 import collections
+import json
+import math
 import tempfile
 import zipfile
 from pathlib import Path
@@ -17,6 +19,11 @@ BED = 256  # mm, Bambu A1
 STRIDE = BED * 1.2  # Bambu Studio spaces plates by 1.2 bed widths
 GAP = 6  # mm between two parts
 CORE = "http://schemas.microsoft.com/3dmanufacturing/core/2015/02"
+BAMBU = "http://schemas.bambulab.com/package/2021"
+PRINTER = "Bambu Lab A1 0.4 nozzle"
+FILAMENT = "Bambu PETG Basic @BBL A1"
+# One colour per plate, in order.
+COLOURS = ("#000000", "#FF0000", "#FFFFFF", "#0000FF")
 
 CONTENT_TYPES = (
     '<?xml version="1.0" encoding="UTF-8"?>'
@@ -58,8 +65,41 @@ def _meta(key: str, value) -> str:
     return f"<metadata key={quoteattr(key)} value={quoteattr(str(value))}/>"
 
 
+def origin(index: int, count: int) -> tuple[float, float]:
+    """Corner of a plate. Bambu Studio lays plates on a grid of ceil(sqrt(count)) columns, downwards."""
+    row, column = divmod(index, math.ceil(math.sqrt(count)))
+    return column * STRIDE, -row * STRIDE
+
+
+def project_settings(filaments: int) -> str:
+    """Without this file Bambu Studio imports the geometry alone and drops the plates."""
+    return json.dumps(
+        {
+            "version": "01.10.00.00",
+            "name": "project_settings",
+            "from": "project",
+            "printer_technology": "FFF",
+            "printer_model": "Bambu Lab A1",
+            "printer_settings_id": PRINTER,
+            "nozzle_diameter": ["0.4"],
+            "printable_area": ["0x0", f"{BED}x0", f"{BED}x{BED}", f"0x{BED}"],
+            "printable_height": str(BED),
+            "filament_colour": list(COLOURS[:filaments]),
+            "filament_type": ["PETG"] * filaments,
+            "filament_settings_id": [FILAMENT] * filaments,
+            "filament_diameter": ["1.75"] * filaments,
+            # Bambu Studio rejects the whole config unless both cover every filament.
+            "filament_self_index": [str(n + 1) for n in range(filaments)],
+            "filament_extruder_variant": ["Direct Drive Standard"] * filaments,
+        },
+        indent=1,
+    )
+
+
 def write(path: Path, plates, shapes: dict) -> Path:
     """`plates` is ((plate name, (part name, ...)), ...); `shapes` are already in print orientation."""
+    if len(plates) > len(COLOURS):
+        raise ValueError(f"too many plates: {len(COLOURS)} at most")
     meshes = {name: _mesh(shape) for name, shape in shapes.items()}
     objects, items, settings, layout = [], [], [], []
     number = 0
@@ -68,11 +108,12 @@ def write(path: Path, plates, shapes: dict) -> Path:
         width = sum(b.size.X for b in sizes) + GAP * (len(names) - 1)
         if width > BED or max(b.size.Y for b in sizes) > BED:
             raise ValueError(f"plate {title}: parts too wide for one row on the bed")
-        x = index * STRIDE + (BED - width) / 2
+        left, bottom = origin(index, len(plates))
+        x = left + (BED - width) / 2
         instances = []
         for name, box in zip(names, sizes, strict=True):
             number += 1
-            dx, dy = x - box.min.X, BED / 2 - (box.min.Y + box.max.Y) / 2
+            dx, dy = x - box.min.X, bottom + BED / 2 - (box.min.Y + box.max.Y) / 2
             x += box.size.X + GAP
             vertices, triangles = meshes[name]
             points = "".join(
@@ -83,7 +124,7 @@ def write(path: Path, plates, shapes: dict) -> Path:
                 f'<object id="{number}" name={quoteattr(name)} type="model">'
                 f"<mesh><vertices>{points}</vertices><triangles>{faces}</triangles></mesh></object>"
             )
-            items.append(f'<item objectid="{number}" printable="1"/>')
+            items.append(f'<item objectid="{number}"/>')
             settings.append(
                 f'<object id="{number}">{_meta("name", name)}{_meta("extruder", index + 1)}'
                 f'<part id="{number}" subtype="normal_part">{_meta("name", name)}</part></object>'
@@ -105,7 +146,8 @@ def write(path: Path, plates, shapes: dict) -> Path:
         )
 
     model = (
-        f'<?xml version="1.0" encoding="UTF-8"?><model unit="millimeter" xmlns="{CORE}">'
+        f'<?xml version="1.0" encoding="UTF-8"?>'
+        f'<model unit="millimeter" xmlns="{CORE}" xmlns:BambuStudio="{BAMBU}">'
         '<metadata name="Application">BambuStudio-01.10.00.00</metadata>'
         '<metadata name="BambuStudio:3mfVersion">1</metadata>'
         f"<resources>{''.join(objects)}</resources><build>{''.join(items)}</build></model>"
@@ -116,4 +158,5 @@ def write(path: Path, plates, shapes: dict) -> Path:
         z.writestr("_rels/.rels", RELS)
         z.writestr("3D/3dmodel.model", model)
         z.writestr("Metadata/model_settings.config", config)
+        z.writestr("Metadata/project_settings.config", project_settings(len(plates)))
     return path
