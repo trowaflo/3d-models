@@ -206,9 +206,10 @@ def back(p: Params) -> Solid:
         x = side * (16.8 - p.fit - 0.45)
         part += _box(x, 33, 0.9, 56, -4.8, -0.3)  # tongue
     for x in (-11.1, 11.1):
-        part += _box(x, 65.425, 5, 2.45, -4.8, -1.7)
-        part += _box(x, 66.175, 5, 0.95, -4.8, -0.5)
-        part += _box(x, 66.575, 5, 1.75, -1.35, -0.65)  # tab that rises behind a ledge
+        # 0.3 under the front ledge (66.75) and 0.3 over the board (64.5) when the lid is 1 mm low
+        part += _box(x, 65.325, 5, 2.25, -4.8, -1.7)
+        part += _box(x, 66.125, 5, 0.65, -4.8, -0.5)
+        part += _box(x, 66.625, 5, 1.65, -1.35, -0.65)  # tab that rises behind a ledge
     for x in (-15.6, 15.6):
         part -= _box(x, 29.5, 3, 5.2, -4.8, -0.2)  # gaps for the front shell side keys
     for z in RAIL_Z:
