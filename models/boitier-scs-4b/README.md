@@ -2,6 +2,9 @@
 
 Boîtier de remplacement pour la télécommande de portail SCS Sentinel 4 boutons. La carte, la pile bouton et la dragonne d'origine sont réutilisées.
 
+> [!WARNING]
+> Ce boîtier contient une pile bouton : refermez-le toujours avec ses 2 vis. En cas d'ingestion, appelez immédiatement les urgences.
+
 ## Impression
 
 PETG, Bambu A1, environ 15 g. Les fichiers des Releases sont déjà orientés pour le plateau.
@@ -53,8 +56,6 @@ Visser les 2 vis. La première fois, chaque vis taille son filet : visser bien d
 ## Ouvrir et changer la pile
 
 Retirer les 2 vis, faire glisser le couvercle vers le bas, puis le soulever. Ne pas le tirer droit : les ergots qui le retiennent casseraient. Refermer avec les 2 vis.
-
-**Pile bouton : danger en cas d'ingestion.** La tenir hors de portée des enfants et ne jamais utiliser le boîtier sans ses 2 vis.
 
 ## Licence
 

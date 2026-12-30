@@ -30,11 +30,11 @@ def test_clean_photo_passes_and_unknown_format_does_not(tmp_path):
 
 def test_a_model_missing_from_the_gallery_is_reported(tmp_path):
     shutil.copytree(modellib.ROOT / "models", tmp_path / "models")
-    (tmp_path / "README.md").write_text(f"# x\n\n{gallery.START}\n{gallery.END}\n")
+    (tmp_path / "README.md").write_text(f"# x\n\n{gallery.START}\n{gallery.END}\n", encoding="utf-8")
     assert gallery.run(tmp_path, check=True) == 1
     assert gallery.run(tmp_path, check=False) == 0
     assert gallery.run(tmp_path, check=True) == 0
-    assert "boitier-scs-4b" in (tmp_path / "README.md").read_text()
+    assert "boitier-scs-4b" in (tmp_path / "README.md").read_text(encoding="utf-8")
 
 
 def test_a_model_without_readme_is_reported(tmp_path):
