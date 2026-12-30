@@ -6,7 +6,7 @@ import check_photos
 import gallery
 import modellib
 import pytest
-from build123d import Box, Pos
+from build123d import Box, Pos, import_step
 from PIL import Image
 
 
@@ -54,11 +54,14 @@ def test_a_part_in_two_solids_is_reported():
     assert check_models.solid_errors("m", {"p": two})
 
 
-def test_build_writes_a_step_and_a_3mf_per_part_on_the_bed(tmp_path):
+def test_build_writes_a_3mf_per_part_and_one_step_of_the_mounted_model(tmp_path):
     written = build.run(tmp_path)
     names = {p.name for p in written}
     for part in ("front", "back", "bar", "button_pair"):
-        assert {f"boitier-scs-4b-{part}.step", f"boitier-scs-4b-{part}.3mf"} <= names
+        assert f"boitier-scs-4b-{part}.3mf" in names
+    assert [n for n in names if n.endswith(".step")] == ["boitier-scs-4b.step"]
+    # front, back, bar and two button pairs, without the board and the screws
+    assert len(import_step(tmp_path / "boitier-scs-4b.step").solids()) == 5
     assert all(p.stat().st_size > 0 for p in written)
 
 

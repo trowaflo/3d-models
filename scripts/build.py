@@ -1,16 +1,27 @@
-"""Export every printed part as STEP and 3MF, oriented for the print bed."""
+"""Export every printed part as 3MF, oriented for the print bed, and each model as one mounted STEP."""
 
 import argparse
 from pathlib import Path
 
 import modellib
 import plates
-from build123d import Mesher, Pos, export_step
+from build123d import Compound, Mesher, Pos, export_step
 
 
 def on_bed(shape, rotation):
     turned = rotation * shape
     return Pos(0, 0, -turned.bounding_box().min.Z) * turned
+
+
+def mounted(model, name: str, params) -> Compound:
+    """The printed parts in place, without the volumes that only serve to check interferences."""
+    skip = getattr(model, "CONTROL_VOLUMES", ())
+    children = []
+    for label, shape in model.assembly(params).items():
+        if label not in skip:
+            shape.label = label
+            children.append(shape)
+    return Compound(label=name, children=children)
 
 
 def run(out: Path) -> list[Path]:
@@ -21,13 +32,14 @@ def run(out: Path) -> list[Path]:
         placed_parts = {}
         for name, shape in model.parts(model.Params()).items():
             placed = placed_parts[name] = on_bed(shape, model.PRINT_ROTATION[name])
-            step = out / f"{folder.name}-{name}.step"
-            export_step(placed, step)
             mesh = Mesher()
             mesh.add_shape(placed)
-            threemf = step.with_suffix(".3mf")
+            threemf = out / f"{folder.name}-{name}.3mf"
             mesh.write(threemf)
-            written += [step, threemf]
+            written.append(threemf)
+        step = out / f"{folder.name}.step"
+        export_step(mounted(model, folder.name, model.Params()), step)
+        written.append(step)
         if hasattr(model, "PLATES"):
             plates.check_quantities(model.PLATES, model.QUANTITIES)
             project = out / f"{folder.name}-plateaux.3mf"
