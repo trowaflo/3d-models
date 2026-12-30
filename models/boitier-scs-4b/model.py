@@ -30,10 +30,10 @@ def _p(default: float, low: float, high: float):
 @dataclass(frozen=True)
 class Params:
     hole_d: float = _p(10.4, 10.1, 11)  # button holes in the face
-    collar_h: float = _p(1, 0.4, 2)  # collars that stop each button, estimated from photos
-    pcb_gap: float = _p(5.2, 4.8, 6)  # inner face to board
+    collar_h: float = _p(1, 0.4, 1)  # collars that stop each button; higher ones hit the flanges
+    pcb_gap: float = _p(5.2, 5, 5.4)  # inner face to board
     bx: float = _p(7.1, 6.8, 7.6)  # half distance between the two buttons of a row
-    row1: float = _p(57, 55, 58.5)  # height of the top row
+    row1: float = _p(57, 56, 58.5)  # height of the top row
     row_step: float = _p(14.2, 13.8, 15)  # distance between rows
     fit: float = _p(0.15, 0.05, 0.3)  # clearance of the lid tongues
     cap_d: float = _p(9.8, 9.4, 10.2)  # button cap
@@ -45,6 +45,15 @@ class Params:
             value = getattr(self, f.name)
             if not low <= value <= high:
                 raise ValueError(f"{f.name} = {value} outside [{low}, {high}]")
+        if self.hole_d - self.cap_d < 0.2 - 1e-9:
+            raise ValueError(f"cap_d = {self.cap_d} leaves no clearance in hole_d = {self.hole_d}")
+        if self.row2 > 44.2 + 1e-9:
+            raise ValueError(f"row1 - row_step = {self.row2:.2f} puts the low links on the board seats")
+
+    @property
+    def board_y(self) -> float:
+        """Face side of the board, that rests on the seats."""
+        return 4.7 - self.pcb_gap
 
     @property
     def row2(self) -> float:
@@ -151,7 +160,7 @@ def front(p: Params) -> Solid:
         part += _cyl(0, z, 5.9, 4.2, 4.7)  # spacer: keeps the keys against the collars
         part += _box(0, z, 1, 3.5, 2.8, 3.35) + _box(0, z, 3.5, 1, 2.8, 3.35)  # lips that keep the hub on
 
-    board_y = 4.7 - p.pcb_gap
+    board_y = p.board_y
     for x in (-13.1, 13.1):
         part += _cyl(x, 48.6, 3.4, board_y, 4.7)  # seat
         part += _cyl(x, 48.6, 1.8, board_y - 1.6, board_y)  # pin through the board notch
@@ -206,10 +215,11 @@ def back(p: Params) -> Solid:
         for x in (-16.9, 16.9):
             part += _box(x, z, 1.2, 1.2, -1.35, 0.4)
 
+    pad_y = p.board_y - 1.1  # 0.1 behind the board
     for x in (-12.8, 12.8):
         for z in (53.5, 36):
-            part += _box(x, z, 1.8, 4, -4.8, -1.6)
-        part += _box(x, 10.5, 1.8, 2, -4.8, -1.6)
+            part += _box(x, z, 1.8, 4, -4.8, pad_y)
+        part += _box(x, 10.5, 1.8, 2, -4.8, pad_y)
     for x in (-15.05, 15.05):
         for z in (53.5, 11.5):
             part += _box(x, z, 0.8, 4, -4.8, -0.8)
@@ -279,9 +289,9 @@ def pcb(p: Params) -> Shape:
         for z in (57.4, 42.6):
             part += _box(x, z, 4.6, 4.6, -0.5, 2.1)
     part += _box(0, 17, 19, 14, -3.0, -1.5)
-    return part + Solid.make_cylinder(
-        1.4, 16.4, Plane(origin=(-8.2, -1, 64.2), x_dir=(0, 1, 0), z_dir=(1, 0, 0))
-    )
+    coil = Solid.make_cylinder(1.4, 16.4, Plane(origin=(-8.2, -1, 64.2), x_dir=(0, 1, 0), z_dir=(1, 0, 0)))
+    # Drawn with the board at y = -0.5, then moved with it.
+    return (part + coil).translate((0, p.board_y + 0.5, 0))
 
 
 def screw(p: Params, x: float = 9) -> Solid:

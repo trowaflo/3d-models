@@ -3,9 +3,7 @@
 Boîtier de remplacement pour la télécommande de portail SCS Sentinel 4 boutons. La carte, la pile bouton et la dragonne d'origine sont réutilisées.
 
 > [!WARNING]
-> **Pile bouton : une pile avalée est une urgence médicale.** Le compartiment n'est fermé que si les deux vis sont en place : ne jamais utiliser la télécommande sans elles, ni la laisser à un enfant. En cas d'ingestion ou de doute, appeler immédiatement le 15 ou un centre antipoison.
->
-> Ce modèle n'a pas été vérifié par une personne qualifiée et sa solidité n'a pas été testée. Faire contrôler la pièce avant usage.
+> Pile bouton : toujours refermer avec les 2 vis. Pile avalée : appeler le 15. Solidité non testée ni vérifiée par une personne qualifiée.
 
 ## État
 
@@ -30,17 +28,21 @@ PETG, Bambu A1, environ 15 g. Les fichiers des Releases sont déjà orientés po
 
 ## Quincaillerie
 
-2 vis M3 × 8 à métaux, tête de 6 mm au plus. Pas de vis autotaraudeuses. Pile identique à l'ancienne.
+2 vis M3 × 8 à métaux, tête de 6 mm de large et 3 mm de haut au plus. Pas de vis autotaraudeuses. Pile identique à l'ancienne.
 
 ## Montage
 
 1. Poser la façade, intérieur vers soi, et vérifier que les 4 trous sont nets.
 2. Pousser chaque paire de boutons sur sa croix, au-delà des crans. Chaque touche doit coulisser librement.
-3. Passer la boucle de la dragonne par la fente et poser la barre dans ses deux logements. Tirer fort pour vérifier.
+3. Glisser la barre dans la boucle intérieure de la dragonne, passer l'autre boucle par la fente, puis poser la barre dans ses deux logements. Tirer fort pour vérifier.
 4. Mettre la pile dans son support en respectant la polarité, puis poser la carte sur les plots sans forcer.
 5. Vérifier que les 4 boutons cliquent et remontent.
 6. Poser le couvercle 1 mm plus bas que la façade, l'enfoncer, puis le pousser vers le haut jusqu'à l'affleurement.
-7. Visser les 2 vis, au contact seulement.
+7. Visser les 2 vis. La première fois, chaque vis taille son filet : visser bien droit, au contact seulement.
+
+## Ouvrir et changer la pile
+
+Retirer les 2 vis, faire glisser le couvercle vers le bas avec une pièce ou un tournevis plat dans la fente, puis le soulever. Ne pas le tirer droit : les ergots qui le retiennent casseraient. Refermer avec les 2 vis, sans exception.
 
 ## Modifier les cotes
 

@@ -7,15 +7,20 @@ import modellib
 from PIL import Image
 
 FORMATS = {".jpg", ".jpeg", ".png", ".webp"}
+OTHER_IMAGES = {".heic", ".heif", ".gif", ".tif", ".tiff", ".bmp", ".avif", ".dng"}
+SKIPPED = {".git", ".venv", "dist", ".superpowers"}
 METADATA_KEYS = {"exif", "xmp", "XML:com.adobe.xmp", "photoshop", "comment"}
 
 
 def errors(root: Path) -> list[str]:
     found = []
-    for path in sorted(root.glob("models/*/photos/**/*")):
-        if not path.is_file() or path.name == ".gitkeep":
-            continue
+    for path in sorted(root.rglob("*")):
         name = path.relative_to(root)
+        if not path.is_file() or path.name == ".gitkeep" or name.parts[0] in SKIPPED:
+            continue
+        # Anything in a photos folder must be a photo; elsewhere only images are inspected.
+        if path.suffix.lower() not in FORMATS | OTHER_IMAGES and "photos" not in name.parts:
+            continue
         if path.suffix.lower() not in FORMATS:
             found.append(f"{name}: format not allowed, use JPEG, PNG or WebP")
             continue

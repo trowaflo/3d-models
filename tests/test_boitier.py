@@ -1,3 +1,4 @@
+import check_models
 import modellib
 import pytest
 
@@ -53,3 +54,47 @@ def test_front_has_the_led_hole(parts):
 def test_strap_bar_stays_clear_of_the_board(assembly):
     overlap = assembly["bar"].intersect(assembly["pcb"])
     assert overlap is None or sum(s.volume for s in overlap.solids()) == 0
+
+
+def _defects(**values):
+    """Problems of an accepted set of values; a refused set has none."""
+    try:
+        p = model.Params(**values)
+    except ValueError:
+        return []
+    return check_models.solid_errors("m", model.parts(p)) + check_models.interferences(
+        model.assembly(p), model.ALLOWED_OVERLAPS
+    )
+
+
+@pytest.mark.parametrize(
+    "values",
+    [
+        {"collar_h": 1.1},
+        {"collar_h": 2},
+        {"pcb_gap": 4.8},
+        {"pcb_gap": 5},
+        {"pcb_gap": 5.4},
+        {"pcb_gap": 5.3},
+        {"pcb_gap": 6},
+        {"row1": 55},
+        {"row1": 58.5},
+        {"row_step": 13.8},
+        {"row_step": 15},
+        {"row1": 58.5, "row_step": 13.8},
+        {"row1": 55.5, "row_step": 15},
+        {"cap_d": 10.2, "hole_d": 10.1},
+        {"cap_d": 9.4, "hole_d": 11},
+        {"bx": 6.8},
+        {"bx": 7.6},
+        {"hole_d": 10.1},
+        {"hole_d": 11},
+        {"fit": 0.05},
+        {"fit": 0.3},
+        {"link_w": 1},
+        {"link_w": 1.8},
+    ],
+    ids=str,
+)
+def test_accepted_values_give_parts_that_assemble(values):
+    assert _defects(**values) == []

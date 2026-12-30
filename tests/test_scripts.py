@@ -5,6 +5,7 @@ import check_models
 import check_photos
 import gallery
 import modellib
+import pytest
 from build123d import Box, Pos
 from PIL import Image
 
@@ -59,3 +60,19 @@ def test_build_writes_a_step_and_a_3mf_per_part_on_the_bed(tmp_path):
     for part in ("front", "back", "bar", "button_pair"):
         assert {f"boitier-scs-4b-{part}.step", f"boitier-scs-4b-{part}.3mf"} <= names
     assert all(p.stat().st_size > 0 for p in written)
+
+
+@pytest.mark.parametrize("where", ["models/x/plan.jpg", "root.jpg", "docs/a.jpg"])
+def test_metadata_is_refused_anywhere_in_the_repository(tmp_path, where):
+    photo = tmp_path / where
+    photo.parent.mkdir(parents=True, exist_ok=True)
+    exif = Image.Exif()
+    exif[0x8825] = {1: "N"}
+    Image.new("RGB", (4, 4)).save(photo, exif=exif)
+    assert check_photos.errors(tmp_path)
+
+
+def test_images_of_the_environment_are_ignored(tmp_path):
+    (tmp_path / ".venv").mkdir()
+    (tmp_path / ".venv" / "a.gif").write_bytes(b"x")
+    assert check_photos.errors(tmp_path) == []
