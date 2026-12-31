@@ -318,6 +318,7 @@ PRINT_ROTATION = {"front": Rot(X=-90), "back": Rot(X=90), "bar": Rot(X=-90), "bu
 
 # Overlaps that are intended: the lips of each cross keep the hub on, which is pushed past them.
 ALLOWED_OVERLAPS = {("front", "buttons_top"): 0.5, ("front", "buttons_low"): 0.5}
+CONTROL_VOLUMES = ("pcb", "screw_right", "screw_left")  # in assembly() but not printed
 
 
 # Assembly instructions: the parts each step adds, in order (see `scripts/render_steps.py`).
