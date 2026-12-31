@@ -22,6 +22,7 @@ def project(tmp_path_factory):
         return (
             ET.fromstring(z.read("3D/3dmodel.model")),
             ET.fromstring(z.read("Metadata/model_settings.config")),
+            json.loads(z.read("Metadata/project_settings.config")),
         )
 
 
@@ -30,7 +31,7 @@ def meta(node):
 
 
 def test_it_declares_itself_a_bambu_studio_project(project):
-    model, _ = project
+    model, _, _ = project
     names = {m.get("name"): m.text for m in model.findall(f"{CORE}metadata")}
     assert re.match(r"BambuStudio-", names["Application"])
 
@@ -53,12 +54,25 @@ def test_the_project_config_covers_both_filaments():
         plates.project_settings(3)
 
 
+def test_the_process_overrides_are_declared(project):
+    _, _, config = project
+    assert config["sparse_infill_pattern"] == "gyroid"
+    assert config["reduce_crossing_wall"] == "1"
+    assert config["max_travel_detour_distance"] == "100%"
+    # Bambu Studio drops an override that is not listed here
+    assert set(config["different_settings_to_system"][0].split(";")) == {
+        "max_travel_detour_distance",
+        "reduce_crossing_wall",
+        "sparse_infill_pattern",
+    }
+
+
 def test_plates_follow_the_grid_of_bambu_studio():
     assert [plates.origin(i, 3) for i in range(3)] == [(0, 0), (plates.STRIDE, 0), (0, -plates.STRIDE)]
 
 
 def test_two_plates_each_on_its_filament(project):
-    _, config = project
+    _, config, _ = project
     objects = {o.get("id"): (meta(o)["name"], meta(o)["extruder"]) for o in config.findall("object")}
     found = [
         sorted(objects[meta(i)["object_id"]] for i in plate.findall("model_instance"))
@@ -71,7 +85,7 @@ def test_two_plates_each_on_its_filament(project):
 
 
 def test_every_mesh_is_closed_and_sits_on_its_plate(project):
-    model, config = project
+    model, config, _ = project
     plate_of = {
         meta(i)["object_id"]: n
         for n, plate in enumerate(config.findall("plate"))
